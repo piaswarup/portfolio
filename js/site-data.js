@@ -48,6 +48,16 @@ const SITE_PAGES = [
     menu: 'projects'
   },
   {
+    slug: 'wall-climbing-robot',
+    title: 'Wall-Climbing Robot',
+    blurb: 'A four-wheeled robot that uses tilting propellers to flip from the floor onto a wall and drive on it.',
+    tag: 'Project',
+    section: 'work',
+    thumb: 'assets/images/wall-climbing-robot/thumb.jpg',
+    thumbAlt: 'CAD of the final wall-climbing robot',
+    menu: 'projects'
+  },
+  {
     slug: 'baja-suspension',
     title: 'Baja SAE Suspension',
     blurb: 'Wheel hubs, a lighter pedal assembly, and a CVT cooling model for an off-road racing vehicle.',

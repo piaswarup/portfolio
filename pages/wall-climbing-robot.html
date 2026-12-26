@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X04R5GJ6R3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-X04R5GJ6R3');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Wall-Climbing Robot | Pia Swarup</title>
+  <meta name="description" content="A four-wheeled robot that uses thrust from two tilting propellers to flip from the floor onto a wall and drive on it. Project management, thrust calculations, motor sizing, and gimbal and chassis design by Pia Swarup.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+
+  <script src="../js/site-data.js" defer></script>
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+
+  <header id="site-header"></header>
+
+  <main>
+    <article class="container page">
+
+      <img class="page-hero page-hero--contain" src="../assets/images/wall-climbing-robot/hero.jpg" alt="CAD of the final wall-climbing robot: two propellers in tilting gimbal rings on a lightweight chassis with four spoked wheels">
+      <h1>Wall-Climbing Robot</h1>
+      <p class="page-tagline">A four-wheeled robot that uses two tilting propellers to flip from the floor onto a wall and drive on it.</p>
+
+      <div class="prose">
+        <h2>Overview</h2>
+        <p>
+          For the final project in Principles of Integrated Engineering in fall 2026, a team of five of us built
+          Wall Street: a four-wheeled robot that uses propeller thrust, instead of suction or magnets, to
+          stick to walls. Two propellers on servo-driven gimbals tilt their thrust, so they can both press the robot
+          into the surface and push it along.
+        </p>
+        <p>
+          The robot can drive on the floor, flip itself up onto a vertical wall, drive on the wall, and flip back
+          down.
+        </p>
+        <p>
+          More details:
+          <a href="https://aditilagisetty.github.io/PIE-wall-street/" target="_blank" rel="noopener">project website</a>,
+          <a href="https://github.com/aditilagisetty/PIE-wall-street" target="_blank" rel="noopener">code on GitHub</a>.
+        </p>
+
+        <figure>
+          <video class="video--portrait" controls preload="none" playsinline poster="../assets/images/wall-climbing-robot/demo-poster.jpg">
+            <source src="../assets/videos/wall-climbing-robot-demo.mp4" type="video/mp4">
+            Your browser can't play this video. <a href="../assets/videos/wall-climbing-robot-demo.mp4">Download it here</a>.
+          </video>
+          <figcaption>The final demo, fails included</figcaption>
+        </figure>
+
+        <h2>My role</h2>
+        <p>
+          I was the project manager of the team. On the mechanical side, I did the thrust calculations, specced the
+          motors, propellers, and battery, designed gimbals, and redesigned the chassis to make it lighter and more
+          rigid, working in <strong>Onshape</strong>. I also fabricated the chassis and gimbals, using
+          <strong>3D printing</strong> and <strong>laser cutting</strong> on the project, and worked on the
+          controls for flipping onto the wall.
+        </p>
+
+        <h2>Design &amp; build</h2>
+
+        <figure>
+          <img src="../assets/images/wall-climbing-robot/cad-exploded.jpg" alt="Exploded CAD view of the robot: two propellers and gimbal rings above a chassis with four spoked wheels" loading="lazy">
+          <figcaption>Exploded CAD view: propellers and gimbals, chassis, and wheels</figcaption>
+        </figure>
+
+        <h3>Thrust calculations</h3>
+        <p>
+          On a vertical wall, friction from the propellers' thrust has to hold up the robot's whole weight. With an
+          assumed friction coefficient of about 0.8, pushing straight into the wall takes about 1.25 × the robot's
+          weight in thrust. Tilting the propellers lets part of the thrust lift the robot directly: at the optimal
+          tilt of about 51°, it needs 38% less thrust. That is the main reason the robot has gimbals instead of
+          fixed propellers.
+        </p>
+
+        <h3>Motors, propellers, and battery</h3>
+        <p>
+          I specced the motors, propellers, and battery from thrust calculations. Since the robot didn't exist yet,
+          I based them on a realistic estimate of the chassis weight from previous and similar projects. As a team,
+          we also ran thrust tests with motors from 650 KV to 1400 KV and found that lower-KV motors worked better
+          with larger propellers.
+        </p>
+        <p>
+          The robot uses two T-Motor V3115 900KV brushless motors with 10.5 × 5 in propellers, powered by a 6S LiPo
+          battery. The propellers spin in opposite directions so their torques cancel.
+        </p>
+
+        <figure class="figure--small">
+          <img src="../assets/images/wall-climbing-robot/thrust-test.jpg" alt="A brushless drone motor mounted on a kitchen scale" loading="lazy">
+          <figcaption>Our initial thrust test setup, with a motor mounted on a scale</figcaption>
+        </figure>
+
+        <h3>Gimbals</h3>
+        <p>
+          Each propeller sits inside a 3D-printed ring that a servo tilts to change the direction of the thrust. We
+          went through five versions. The early ones had two axes, but the DC motor on the inner axis didn't have
+          enough torque to hold its position under load, and the play in it let a propeller hit the gimbal. We
+          removed that axis: the final single-axis gimbal is lighter, simpler, and more reliable, but it limits
+          sideways driving on the wall.
+        </p>
+
+        <figure>
+          <div class="gallery">
+            <img src="../assets/images/wall-climbing-robot/gimbal-v1.jpg" alt="CAD of gimbal version 1: a square frame with two geared axes" loading="lazy">
+            <img src="../assets/images/wall-climbing-robot/gimbal-v4.jpg" alt="CAD of gimbal version 4: a circular ring with two axes" loading="lazy">
+            <img src="../assets/images/wall-climbing-robot/gimbal-v5.jpg" alt="CAD of gimbal version 5: a circular ring with a fixed center beam and one servo-driven axis" loading="lazy">
+          </div>
+          <figcaption>Gimbal iterations: v1 and v4 with two axes, and the final single-axis v5</figcaption>
+        </figure>
+
+        <h3>Chassis</h3>
+        <p>
+          The first chassis was ⅛" MDF, which bowed under the weight of the battery. Switching to ¼" MDF made it
+          sturdier but brought it to 334 g. I redesigned it as five 3D-printed pieces connected by aluminum
+          extrusions, which cut it to 276 g while keeping it rigid. It also meant we could reprint one piece at a
+          time instead of recutting the whole chassis.
+        </p>
+
+        <figure>
+          <img src="../assets/images/wall-climbing-robot/chassis-final.jpg" alt="The final chassis: five 3D-printed pieces joined by two aluminum extrusions, with round cutouts for the two gimbals" loading="lazy">
+          <figcaption>The final chassis: five 3D-printed pieces and two aluminum extrusions</figcaption>
+        </figure>
+
+        <h3>First test</h3>
+        <p>
+          We tested our first prototype on a 45° ramp, and it held on. The test also showed us the mechanical design
+          changes we had to make, especially to the wheels and to make the chassis more rigid.
+        </p>
+
+        <figure>
+          <video controls preload="none" playsinline poster="../assets/images/wall-climbing-robot/ramp-poster.jpg">
+            <source src="../assets/videos/wall-climbing-robot-ramp.mp4" type="video/mp4">
+            Your browser can't play this video. <a href="../assets/videos/wall-climbing-robot-ramp.mp4">Download it here</a>.
+          </video>
+          <figcaption>The first prototype holding on a 45° ramp</figcaption>
+        </figure>
+
+        <h3>The math behind the flip</h3>
+        <p>
+          To model the flip, two teammates and I derived its equation of motion for our Quantitative Engineering
+          Analysis class, using both Lagrangian and Newtonian mechanics to check that they gave the same result:
+        </p>
+        <math display="block" style="margin-bottom: 1.25rem; font-size: 1.15em" aria-label="(m L squared over 4 plus I com) times theta double dot, plus m g L over 2 times cosine theta, equals F L sine of (2 theta plus alpha)">
+          <mrow><mo>(</mo><mfrac><mrow><mi>m</mi><msup><mi>L</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac><mo>+</mo><msub><mi>I</mi><mtext>com</mtext></msub><mo>)</mo></mrow>
+          <mspace width="0.15em"></mspace>
+          <mover><mi>θ</mi><mo stretchy="false">¨</mo></mover>
+          <mo>+</mo><mi>m</mi><mi>g</mi><mfrac><mi>L</mi><mn>2</mn></mfrac><mi>cos</mi><mspace width="0.2em"></mspace><mi>θ</mi>
+          <mo>=</mo><mi>F</mi><mi>L</mi><mspace width="0.2em"></mspace><mi>sin</mi><mo stretchy="false">(</mo><mn>2</mn><mi>θ</mi><mo>+</mo><mi>α</mi><mo stretchy="false">)</mo>
+        </math>
+        <p>
+          Here <var>θ</var> is the robot's angle from the floor, <var>F</var> is the thrust of each propeller,
+          <var>α</var> is the angle of that thrust from the robot's body, and <var>L</var> is the wheelbase. The
+          equation shows that the start of the flip is the hardest part, when the total thrust has to be at least the
+          robot's weight. The best propeller angle, <var>α</var> = 90° − 2<var>θ</var>, also keeps changing as the
+          robot tilts.
+        </p>
+
+        <h3>Reinforcement learning in simulation</h3>
+        <p>
+          For our CompRobo class project, I used reinforcement learning (RL) to simulate the flip in
+          <strong>Isaac Lab</strong>, working with teammates. Training from scratch rarely landed the robot on the
+          wall, so we first pretrained a neural network on the equation of motion, which acted as an answer key for
+          the propeller angles. We then used RL to improve it, rewarding it for reaching vertical and keeping its
+          wheels pressed against the floor and wall.
+        </p>
+        <p>
+          In a test of 100 simulated robots, all 100 reached vertical, and RL raised the share of the flip with both
+          pairs of wheels firmly pressed from 44% to 72%. We also trained a single controller to drive to the wall,
+          flip, climb, and hold, which completed the full sequence in around half of its runs. The network only ran in
+          simulation: the real robot uses a simpler controller that we built using what we learned from the training.
+          More in our
+          <a href="https://piaswarup.github.io/RL-wall-street/" target="_blank" rel="noopener">RL project website</a>.
+        </p>
+
+        <figure>
+          <div class="gallery">
+            <video controls preload="none" playsinline poster="../assets/images/wall-climbing-robot/rl-flip-poster.jpg" aria-label="Simulation of the RL-trained network flipping the robot from the floor onto the wall">
+              <source src="../assets/videos/wall-climbing-robot-rl-flip.mp4" type="video/mp4">
+              Your browser can't play this video. <a href="../assets/videos/wall-climbing-robot-rl-flip.mp4">Download it here</a>.
+            </video>
+            <video controls preload="none" playsinline poster="../assets/images/wall-climbing-robot/rl-full-poster.jpg" aria-label="Simulation of the robot driving to the wall, flipping up, climbing and holding still">
+              <source src="../assets/videos/wall-climbing-robot-rl-full.mp4" type="video/mp4">
+              Your browser can't play this video. <a href="../assets/videos/wall-climbing-robot-rl-full.mp4">Download it here</a>.
+            </video>
+          </div>
+          <figcaption>RL results in simulation: the flip at quarter speed, and one controller driving, flipping, climbing, and holding in real time</figcaption>
+        </figure>
+
+        <h3>Flipping the real robot</h3>
+        <p>
+          We worked out the flip from free body diagrams and testing. The front propeller pushes up while the back
+          one keeps the robot pressed against the wall, which rotates the robot about its back wheels. At about 45°,
+          both propellers push toward the wall to flatten the robot against it. Flipping down roughly reverses this,
+          with the front propeller slowing the fall.
+        </p>
+
+        <h2>Results</h2>
+        <p>
+          The final robot weighs 2.63 kg. It held on the 45° ramp on November 14, on a vertical wall by December 1,
+          and made its first floor-to-wall flip on December 10. By December 16, it could flip up autonomously, drive
+          on the wall under manual control, and flip back down autonomously.
+        </p>
+        <figure class="figure--small">
+          <img src="../assets/images/wall-climbing-robot/on-wall.jpg" alt="The final robot holding itself on a vertical brick column, well above the floor" loading="lazy">
+          <figcaption>The final robot on a vertical brick wall</figcaption>
+        </figure>
+
+        <p>
+          It wasn't all smooth: 1.5 hours before our demo, a freshly charged battery made the robot accelerate too
+          fast, hit the ceiling, and crash. We rebuilt it, clamping the cracked gimbal together with a part we
+          quickly designed, and had it ready for the demo.
+        </p>
+
+        <figure class="figure--small">
+          <img src="../assets/images/wall-climbing-robot/crash.jpg" alt="The wrecked robot hanging from its safety strap, with the chassis broken apart and a gimbal ring cracked" loading="lazy">
+          <figcaption>After the crash, 1.5 hours before the demo</figcaption>
+        </figure>
+
+        <h2>What I learned</h2>
+        <p>
+          I gained experience in mechanical design, and in hand calculations and controls for flipping onto the wall.
+          I also learned to work with brushless motors, PID control for the RC-style controller, and how to
+          train a reinforcement learning model, including writing and iterating on reward functions.
+        </p>
+
+        <h2>Next steps</h2>
+        <p>
+          The robot can steer on the floor, but we ran out of time to test steering on the wall. A second gimbal axis
+          with stronger motors would make that easier, and a voltmeter would let us adjust for the battery's changing
+          voltage.
+        </p>
+      </div>
+
+    </article>
+
+    <section id="more-work" class="container"></section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+</body>
+</html>
